@@ -1,0 +1,1248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linux Memorization Quiz</title>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --black: #111827;
+      --green-bg: #dcfce7;
+      --green-text: #166534;
+      --green-border: #22c55e;
+      --red-bg: #fee2e2;
+      --red-text: #991b1b;
+      --red-border: #ef4444;
+      --blue-bg: #dbeafe;
+      --blue-text: #1d4ed8;
+      --amber: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #e0f2fe 0, var(--bg) 35%, #f9fafb 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(229, 231, 235, 0.9);
+      border-radius: 28px;
+      box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+      padding: 24px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(8px);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 5vw, 44px);
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin: 10px 0 0;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .badge {
+      padding: 10px 14px;
+      background: #eef2ff;
+      color: #3730a3;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .stat {
+      border-radius: 20px;
+      padding: 14px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .stat-value {
+      margin-top: 6px;
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .question-number {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .question {
+      font-size: clamp(22px, 4vw, 32px);
+      line-height: 1.2;
+      margin: 0;
+      letter-spacing: -0.03em;
+    }
+
+    .options {
+      display: grid;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .option {
+      width: 100%;
+      text-align: left;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 20px;
+      padding: 16px 18px;
+      font-size: 16px;
+      line-height: 1.4;
+      font-weight: 750;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+    }
+
+    .option:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: #94a3b8;
+      background: #f8fafc;
+    }
+
+    .option:disabled {
+      cursor: default;
+    }
+
+    .option.correct {
+      border-color: var(--green-border);
+      background: var(--green-bg);
+      color: var(--green-text);
+    }
+
+    .option.wrong {
+      border-color: var(--red-border);
+      background: var(--red-bg);
+      color: var(--red-text);
+    }
+
+    .option.dim {
+      background: #f9fafb;
+      color: #9ca3af;
+    }
+
+    .feedback {
+      margin-top: 18px;
+      border-radius: 20px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback .result {
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .feedback.correct-text .result {
+      color: var(--green-text);
+    }
+
+    .feedback.wrong-text .result {
+      color: var(--red-text);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    button.action {
+      border: 0;
+      border-radius: 18px;
+      padding: 13px 18px;
+      font-weight: 900;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .primary {
+      background: var(--black);
+      color: #fff;
+    }
+
+    .secondary {
+      background: #fff;
+      border: 1px solid var(--border) !important;
+      color: var(--text);
+    }
+
+    .warning {
+      background: var(--amber);
+      color: white;
+    }
+
+    .action:disabled {
+      background: #d1d5db;
+      color: #6b7280;
+      cursor: not-allowed;
+    }
+
+    .progress-line {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .progress {
+      height: 12px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #111827, #2563eb);
+      transition: width 0.2s ease;
+    }
+
+    .footer {
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+      padding: 8px 0 22px;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 14px;
+      }
+      .card {
+        padding: 18px;
+        border-radius: 22px;
+      }
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .action {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <div class="header">
+        <div>
+          <h1>Linux Memorization Quiz</h1>
+          <p class="subtitle">Choose an answer. If it is wrong, your choice becomes red and the correct answer becomes green.</p>
+        </div>
+        <div class="badge" id="modeBadge">All questions</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">Question</div>
+          <div class="stat-value" id="questionStat">1 / 174</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Correct</div>
+          <div class="stat-value" id="correctStat">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Wrong</div>
+          <div class="stat-value" id="wrongStat">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Accuracy</div>
+          <div class="stat-value" id="accuracyStat">0%</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="question-number" id="questionNumber">Question #1</div>
+      <h2 class="question" id="questionText"></h2>
+      <div class="options" id="options"></div>
+
+      <div class="feedback" id="feedback">
+        <div class="result" id="feedbackResult"></div>
+        <div id="feedbackAnswer"></div>
+      </div>
+
+      <div class="actions">
+        <button class="action primary" id="nextBtn">Next question</button>
+        <button class="action warning" id="mistakesBtn">Practice mistakes (0)</button>
+        <button class="action secondary" id="restartBtn">Restart all</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="progress-line">
+        <span>Progress</span>
+        <span id="progressText">0 / 174</span>
+      </div>
+      <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </section>
+
+    <div class="footer">Made for quick Linux exam practice. Works as a static GitHub Pages website.</div>
+  </main>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "q": "What octal number in Linux permissions corresponds to full permissions rwx?",
+    "a": "7"
+  },
+  {
+    "q": "Which command views file or directory permissions in long format?",
+    "a": "ls -l"
+  },
+  {
+    "q": "Which chattr attribute makes a file immutable?",
+    "a": "i, using chattr +i"
+  },
+  {
+    "q": "What is the main purpose of /etc?",
+    "a": "It stores system configuration files"
+  },
+  {
+    "q": "What octal number corresponds to r-x permissions?",
+    "a": "5"
+  },
+  {
+    "q": "What is /sbin and who uses it?",
+    "a": "It stores system administration binaries, usually used by root/admins"
+  },
+  {
+    "q": "What should be used instead of direct root access?",
+    "a": "sudo"
+  },
+  {
+    "q": "Which command checks file systems for errors?",
+    "a": "fsck"
+  },
+  {
+    "q": "What does chattr +a do?",
+    "a": "It allows only appending data to a file"
+  },
+  {
+    "q": "What permission is usually assigned to config files like /etc/config.conf?",
+    "a": "644"
+  },
+  {
+    "q": "Which command creates a new directory?",
+    "a": "mkdir"
+  },
+  {
+    "q": "Which symbol means parent directory?",
+    "a": ".."
+  },
+  {
+    "q": "Which command renames or moves files?",
+    "a": "mv"
+  },
+  {
+    "q": "Which command creates an empty file or updates timestamps?",
+    "a": "touch"
+  },
+  {
+    "q": "What program interprets commands in the terminal?",
+    "a": "Shell"
+  },
+  {
+    "q": "Which find option finds directories with a specific name?",
+    "a": "-type d -name"
+  },
+  {
+    "q": "Which command shows detailed manual pages?",
+    "a": "man"
+  },
+  {
+    "q": "Which symbol means user home directory?",
+    "a": "~"
+  },
+  {
+    "q": "What does PS1 usually show?",
+    "a": "The command prompt format"
+  },
+  {
+    "q": "Which command shows the current shell?",
+    "a": "echo $SHELL"
+  },
+  {
+    "q": "What does / mean in Linux paths?",
+    "a": "The root directory"
+  },
+  {
+    "q": "What does . mean in a path?",
+    "a": "The current directory"
+  },
+  {
+    "q": "What is an absolute path?",
+    "a": "A path starting from /"
+  },
+  {
+    "q": "What are hidden files in Linux?",
+    "a": "Files whose names start with ."
+  },
+  {
+    "q": "Which command prints the current directory?",
+    "a": "pwd"
+  },
+  {
+    "q": "Which command changes the current directory?",
+    "a": "cd"
+  },
+  {
+    "q": "How do you copy a directory recursively?",
+    "a": "cp -r source destination"
+  },
+  {
+    "q": "Which rm option asks for confirmation?",
+    "a": "-i"
+  },
+  {
+    "q": "How do you handle filenames with spaces in mv?",
+    "a": "Use quotes: mv \"file name.txt\" newname.txt"
+  },
+  {
+    "q": "How do you list directory contents?",
+    "a": "ls"
+  },
+  {
+    "q": "Which command gives detailed help for ls?",
+    "a": "man ls"
+  },
+  {
+    "q": "Which command usually gives brief help for a utility?",
+    "a": "command --help"
+  },
+  {
+    "q": "How do you find report.txt in the current folder and subfolders?",
+    "a": "find . -name \"report.txt\""
+  },
+  {
+    "q": "How do you find all .txt files?",
+    "a": "find . -name \"*.txt\""
+  },
+  {
+    "q": "How do you find files modified in the last 7 days?",
+    "a": "find . -mtime -7"
+  },
+  {
+    "q": "How do you find directories named src?",
+    "a": "find . -type d -name \"src\""
+  },
+  {
+    "q": "How do you find files larger than 1 MB?",
+    "a": "find . -size +1M"
+  },
+  {
+    "q": "Which command finds and deletes .tmp files?",
+    "a": "find . -name \"*.tmp\" -delete"
+  },
+  {
+    "q": "What does mkdir linux_practice && cd linux_practice do?",
+    "a": "Creates a directory and enters it"
+  },
+  {
+    "q": "What is Bash?",
+    "a": "A Linux command shell"
+  },
+  {
+    "q": "What is the main purpose of the shell?",
+    "a": "To execute user commands"
+  },
+  {
+    "q": "What does the pipe | do?",
+    "a": "Sends output of one command to another command"
+  },
+  {
+    "q": "What does ls -l | grep \".txt\" do?",
+    "a": "Shows only lines containing .txt from ls -l"
+  },
+  {
+    "q": "What is grep used for?",
+    "a": "Searching text by pattern"
+  },
+  {
+    "q": "What does wc -l do?",
+    "a": "Counts lines"
+  },
+  {
+    "q": "What does cat /etc/passwd | wc -l do?",
+    "a": "Counts lines in /etc/passwd"
+  },
+  {
+    "q": "Which stream is stdin?",
+    "a": "Stream 0"
+  },
+  {
+    "q": "Which stream is stdout?",
+    "a": "Stream 1"
+  },
+  {
+    "q": "Which stream is stderr?",
+    "a": "Stream 2"
+  },
+  {
+    "q": "What does > mean?",
+    "a": "Redirects output and overwrites the file"
+  },
+  {
+    "q": "What does >> mean?",
+    "a": "Redirects output and appends to the file"
+  },
+  {
+    "q": "What does echo \"Hello\" > file.txt do?",
+    "a": "Writes Hello to file.txt, overwriting it"
+  },
+  {
+    "q": "What does echo \"World\" >> file.txt do?",
+    "a": "Appends World to file.txt"
+  },
+  {
+    "q": "What does < do in wc -l < file.txt?",
+    "a": "Sends file content as input to the command"
+  },
+  {
+    "q": "What does 2> error.log do?",
+    "a": "Redirects errors to error.log"
+  },
+  {
+    "q": "What does command > all.log 2>&1 mean?",
+    "a": "Redirects both output and errors to all.log"
+  },
+  {
+    "q": "In Nano, how do you save a file?",
+    "a": "Ctrl + O"
+  },
+  {
+    "q": "In Vim, how do you save and exit?",
+    "a": ":wq"
+  },
+  {
+    "q": "What is the principle of least privilege?",
+    "a": "Give only the minimum required permissions"
+  },
+  {
+    "q": "What UID does root have?",
+    "a": "0"
+  },
+  {
+    "q": "What UID range is usually used for system users?",
+    "a": "1-999"
+  },
+  {
+    "q": "Who are regular users by UID?",
+    "a": "Users with UID 1000+"
+  },
+  {
+    "q": "What is GID?",
+    "a": "Group ID"
+  },
+  {
+    "q": "What happens when a user creates a file or process?",
+    "a": "It gets the user's UID and GID"
+  },
+  {
+    "q": "How does the kernel decide permissions?",
+    "a": "By checking UID, GID, permissions, and ACLs"
+  },
+  {
+    "q": "What is the permission checking order?",
+    "a": "Owner -> group -> others"
+  },
+  {
+    "q": "Which file contains the user database?",
+    "a": "/etc/passwd"
+  },
+  {
+    "q": "How many fields are in /etc/passwd entry?",
+    "a": "7"
+  },
+  {
+    "q": "Where are password hashes stored?",
+    "a": "/etc/shadow"
+  },
+  {
+    "q": "What permissions are usually set for /etc/shadow?",
+    "a": "640"
+  },
+  {
+    "q": "What is in the second field of /etc/shadow?",
+    "a": "Password hash or lock symbol"
+  },
+  {
+    "q": "What prevents rainbow table attacks?",
+    "a": "Salt"
+  },
+  {
+    "q": "What is iterative hashing?",
+    "a": "Repeated hashing to slow brute-force attacks"
+  },
+  {
+    "q": "Which command adds a group?",
+    "a": "groupadd"
+  },
+  {
+    "q": "Which command adds a user to an additional group?",
+    "a": "usermod -aG group user"
+  },
+  {
+    "q": "Which command changes owner/group of /var/www?",
+    "a": "chown -R user:group /var/www"
+  },
+  {
+    "q": "Which command sets 775 recursively for /var/www?",
+    "a": "chmod -R 775 /var/www"
+  },
+  {
+    "q": "What does d mean in drwx...?",
+    "a": "Directory"
+  },
+  {
+    "q": "What does l mean in lrwx...?",
+    "a": "Symbolic link"
+  },
+  {
+    "q": "What protection allows only the file owner to delete a file in a shared directory?",
+    "a": "Sticky bit"
+  },
+  {
+    "q": "Which command sets sticky bit on a directory?",
+    "a": "chmod +t directory or chmod 1777 directory"
+  },
+  {
+    "q": "Which grep option enables case-insensitive search?",
+    "a": "-i"
+  },
+  {
+    "q": "How do you search for password recursively in /var/log?",
+    "a": "grep -R \"password\" /var/log"
+  },
+  {
+    "q": "Which sed command replaces all admin with user?",
+    "a": "sed 's/admin/user/g' file"
+  },
+  {
+    "q": "Which sed command deletes the 5th line?",
+    "a": "sed '5d' file"
+  },
+  {
+    "q": "How do you print only the second column with awk?",
+    "a": "awk '{print $2}' file"
+  },
+  {
+    "q": "How do you find .log files in /var/log?",
+    "a": "find /var/log -name \"*.log\""
+  },
+  {
+    "q": "What does -exec do in find?",
+    "a": "Executes a command on found files"
+  },
+  {
+    "q": "What is xargs used for?",
+    "a": "Converts input into command arguments"
+  },
+  {
+    "q": "Which sort option sorts numerically?",
+    "a": "-n"
+  },
+  {
+    "q": "Which command sorts and counts unique lines?",
+    "a": "sort file | uniq -c"
+  },
+  {
+    "q": "What package format is used in Debian-family systems?",
+    "a": ".deb"
+  },
+  {
+    "q": "What package manager is standard in RHEL 8+?",
+    "a": "dnf"
+  },
+  {
+    "q": "What is Fedora's role in the Red Hat ecosystem?",
+    "a": "It is an upstream/testing platform for RHEL technologies"
+  },
+  {
+    "q": "Which command updates package cache in Debian/Kali?",
+    "a": "apt update"
+  },
+  {
+    "q": "Which low-level Debian tool installs .deb files without resolving dependencies?",
+    "a": "dpkg"
+  },
+  {
+    "q": "What is the purpose of GPG package signatures?",
+    "a": "To verify authenticity and integrity"
+  },
+  {
+    "q": "What is the mother distribution of Ubuntu and Kali?",
+    "a": "Debian"
+  },
+  {
+    "q": "What is a process in Linux?",
+    "a": "A running program"
+  },
+  {
+    "q": "What is the main difference between threads and processes?",
+    "a": "Processes are isolated; threads share process memory"
+  },
+  {
+    "q": "What does process state Z mean?",
+    "a": "Zombie process"
+  },
+  {
+    "q": "Which command shows all processes in BSD style?",
+    "a": "ps aux"
+  },
+  {
+    "q": "Which key in top sorts by memory usage?",
+    "a": "M"
+  },
+  {
+    "q": "What is the Linux nice value range?",
+    "a": "-20 to 19"
+  },
+  {
+    "q": "Which signal does kill send by default?",
+    "a": "SIGTERM / 15"
+  },
+  {
+    "q": "What is SIGKILL used for?",
+    "a": "Forcefully killing a process"
+  },
+  {
+    "q": "Which command changes priority of a running process?",
+    "a": "renice"
+  },
+  {
+    "q": "Which command manages services in systemd?",
+    "a": "systemctl"
+  },
+  {
+    "q": "How do you run a command in the background?",
+    "a": "Add &: command &"
+  },
+  {
+    "q": "Which command returns a background process to foreground?",
+    "a": "fg"
+  },
+  {
+    "q": "What is the main difference between TCP and UDP?",
+    "a": "TCP is reliable; UDP is faster but unreliable"
+  },
+  {
+    "q": "What does /24 mean in CIDR?",
+    "a": "24 network bits, mask 255.255.255.0"
+  },
+  {
+    "q": "Which IP ranges are private?",
+    "a": "10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16"
+  },
+  {
+    "q": "Which protocol does ping use?",
+    "a": "ICMP"
+  },
+  {
+    "q": "How does traceroute find packet paths?",
+    "a": "By increasing TTL values"
+  },
+  {
+    "q": "What is the advantage of mtr?",
+    "a": "It combines ping and traceroute"
+  },
+  {
+    "q": "Why use ss instead of netstat?",
+    "a": "ss is modern and faster"
+  },
+  {
+    "q": "Which SSH EdDSA file is the private key?",
+    "a": "~/.ssh/id_ed25519"
+  },
+  {
+    "q": "What is scp used for?",
+    "a": "Copying files over SSH"
+  },
+  {
+    "q": "What is a best practice for SSH security?",
+    "a": "Use SSH keys and disable root/password login"
+  },
+  {
+    "q": "What does TTL do in network packets?",
+    "a": "Limits packet lifetime/hops"
+  },
+  {
+    "q": "What is Shell in Linux?",
+    "a": "A command interpreter"
+  },
+  {
+    "q": "Which shell is de facto standard in most Linux distributions?",
+    "a": "Bash"
+  },
+  {
+    "q": "What is a shell script?",
+    "a": "A file with shell commands"
+  },
+  {
+    "q": "Why does a security specialist need shell scripting?",
+    "a": "For automation and system analysis"
+  },
+  {
+    "q": "What does shebang #! mean?",
+    "a": "It defines the script interpreter"
+  },
+  {
+    "q": "Which shebang is most portable?",
+    "a": "#!/usr/bin/env bash"
+  },
+  {
+    "q": "How do you make a script executable?",
+    "a": "chmod +x script.sh"
+  },
+  {
+    "q": "How do local variables differ from environment variables?",
+    "a": "Local variables stay in the shell; environment variables are inherited by child processes"
+  },
+  {
+    "q": "Where are user environment variables usually made permanent?",
+    "a": "~/.bashrc or ~/.profile"
+  },
+  {
+    "q": "What does $# do in a script?",
+    "a": "Shows the number of arguments"
+  },
+  {
+    "q": "What does ping -c1 -W1 \"$TARGET\" &>/dev/null do?",
+    "a": "Checks host availability silently"
+  },
+  {
+    "q": "How do you run a script every 10 minutes with cron?",
+    "a": "*/10 * * * * /path/script.sh"
+  },
+  {
+    "q": "Why must cybersecurity specialists know Linux filesystems and access control?",
+    "a": "To understand permissions, protection, and vulnerabilities"
+  },
+  {
+    "q": "What is the purpose of /etc?",
+    "a": "It stores configuration files"
+  },
+  {
+    "q": "What risk is linked to modifying /etc files?",
+    "a": "You can break the system or weaken security"
+  },
+  {
+    "q": "Which file contains password hashes?",
+    "a": "/etc/shadow"
+  },
+  {
+    "q": "What data is located in /var?",
+    "a": "Logs, cache, databases, and variable data"
+  },
+  {
+    "q": "Why is /var/log sensitive?",
+    "a": "It may contain sensitive data and attack traces"
+  },
+  {
+    "q": "What does /home contain?",
+    "a": "Users' home directories"
+  },
+  {
+    "q": "Why protect /root?",
+    "a": "It contains root's private files and settings"
+  },
+  {
+    "q": "What are /tmp and /var/tmp used for?",
+    "a": "Temporary files"
+  },
+  {
+    "q": "What are ACLs?",
+    "a": "Access Control Lists"
+  },
+  {
+    "q": "What is the priority of access rights with ACLs?",
+    "a": "Owner -> named user ACL -> group/mask -> others"
+  },
+  {
+    "q": "What advantages do ACLs provide?",
+    "a": "More flexible permissions for users and groups"
+  },
+  {
+    "q": "Which bit lets a program run with file owner privileges?",
+    "a": "SUID"
+  },
+  {
+    "q": "How is SGID used for directories?",
+    "a": "New files inherit the directory group"
+  },
+  {
+    "q": "What does Sticky bit mean, for example chmod 1777 /shared/temp?",
+    "a": "Only file owner/root can delete files"
+  },
+  {
+    "q": "Which command views current ACLs?",
+    "a": "getfacl"
+  },
+  {
+    "q": "What does setfacl -m u:alice:rw /shared/file.txt do?",
+    "a": "Gives Alice read/write access to the file"
+  },
+  {
+    "q": "How do you set default ACLs for new files in a directory?",
+    "a": "setfacl -d -m u:alice:rw /dir"
+  },
+  {
+    "q": "What are recommended permissions for /etc/passwd?",
+    "a": "644"
+  },
+  {
+    "q": "Which recommendation relates to least privilege?",
+    "a": "Give only necessary permissions"
+  },
+  {
+    "q": "What does Never work as root permanently mean?",
+    "a": "Use sudo only when needed"
+  },
+  {
+    "q": "What should be done with unnecessary SUID programs?",
+    "a": "Remove the SUID bit or uninstall them"
+  },
+  {
+    "q": "What is the recommended use of umask?",
+    "a": "Set restrictive default permissions"
+  },
+  {
+    "q": "What does regular auditing mean?",
+    "a": "Regularly check permissions, SUID files, ACLs, logs, and services"
+  },
+  {
+    "q": "Which process has PID 1 in modern Linux?",
+    "a": "systemd"
+  },
+  {
+    "q": "Which command shows systemd service status?",
+    "a": "systemctl status service"
+  },
+  {
+    "q": "How do you disable autostart of a service?",
+    "a": "systemctl disable service"
+  },
+  {
+    "q": "Which command shows logs of a systemd service?",
+    "a": "journalctl -u service"
+  },
+  {
+    "q": "How do you display latest logs in real time?",
+    "a": "journalctl -f"
+  },
+  {
+    "q": "Why forward logs to a remote server?",
+    "a": "To preserve logs if local logs are deleted or modified"
+  },
+  {
+    "q": "Which systemd tool forwards logs to a remote server?",
+    "a": "systemd-journal-upload"
+  },
+  {
+    "q": "Which tool is used for initial firewall setup?",
+    "a": "ufw"
+  },
+  {
+    "q": "What is the BIOS/UEFI stage responsible for?",
+    "a": "Hardware initialization and bootloader launch"
+  },
+  {
+    "q": "What is the main purpose of Secure Boot?",
+    "a": "To verify signed boot components"
+  },
+  {
+    "q": "Which bootloader is most common in Linux?",
+    "a": "GRUB2"
+  },
+  {
+    "q": "Why set a password on GRUB2?",
+    "a": "To prevent unauthorized boot parameter changes"
+  },
+  {
+    "q": "Which command creates a GRUB password hash?",
+    "a": "grub-mkpasswd-pbkdf2"
+  },
+  {
+    "q": "Which command updates GRUB configuration?",
+    "a": "update-grub or grub-mkconfig -o /boot/grub/grub.cfg"
+  },
+  {
+    "q": "What is the kernel's main function during boot?",
+    "a": "It initializes the system and starts PID 1"
+  },
+  {
+    "q": "What is the role of initramfs?",
+    "a": "It loads needed drivers and mounts the root filesystem"
+  },
+  {
+    "q": "What is Heap Overflow?",
+    "a": "A memory overflow in the heap area"
+  }
+];
+
+    let order = shuffle(QUESTIONS.map((_, index) => index));
+    let currentIndex = 0;
+    let selected = null;
+    let currentOptions = [];
+    let correctCount = 0;
+    let wrongCount = 0;
+    let answeredIds = new Set();
+    let mistakes = new Set();
+    let mistakesOnly = false;
+
+    const questionStat = document.getElementById("questionStat");
+    const correctStat = document.getElementById("correctStat");
+    const wrongStat = document.getElementById("wrongStat");
+    const accuracyStat = document.getElementById("accuracyStat");
+    const questionNumber = document.getElementById("questionNumber");
+    const questionText = document.getElementById("questionText");
+    const optionsEl = document.getElementById("options");
+    const feedback = document.getElementById("feedback");
+    const feedbackResult = document.getElementById("feedbackResult");
+    const feedbackAnswer = document.getElementById("feedbackAnswer");
+    const nextBtn = document.getElementById("nextBtn");
+    const mistakesBtn = document.getElementById("mistakesBtn");
+    const restartBtn = document.getElementById("restartBtn");
+    const progressText = document.getElementById("progressText");
+    const progressBar = document.getElementById("progressBar");
+    const modeBadge = document.getElementById("modeBadge");
+
+    function shuffle(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildOptions(question) {
+      const allAnswers = QUESTIONS.map(item => item.a);
+      const wrongAnswers = [...new Set(allAnswers.filter(answer => answer !== question.a))];
+      return shuffle([question.a, ...shuffle(wrongAnswers).slice(0, 3)]);
+    }
+
+    function getCurrentQuestion() {
+      return QUESTIONS[order[currentIndex]];
+    }
+
+    function render() {
+      const qId = order[currentIndex];
+      const q = getCurrentQuestion();
+
+      questionStat.textContent = `${currentIndex + 1} / ${order.length}`;
+      correctStat.textContent = correctCount;
+      wrongStat.textContent = wrongCount;
+
+      const totalAnswered = correctCount + wrongCount;
+      const accuracy = totalAnswered === 0 ? 0 : Math.round((correctCount / totalAnswered) * 100);
+      accuracyStat.textContent = `${accuracy}%`;
+
+      questionNumber.textContent = `Question #${qId + 1}`;
+      questionText.textContent = q.q;
+      modeBadge.textContent = mistakesOnly ? "Mistakes mode" : "All questions";
+
+      if (!currentOptions.length) {
+        currentOptions = buildOptions(q);
+      }
+
+      optionsEl.innerHTML = "";
+      currentOptions.forEach(option => {
+        const button = document.createElement("button");
+        button.className = "option";
+        button.textContent = option;
+        button.disabled = selected !== null;
+
+        if (selected !== null) {
+          if (option === q.a) button.classList.add("correct");
+          else if (option === selected) button.classList.add("wrong");
+          else button.classList.add("dim");
+        }
+
+        button.addEventListener("click", () => choose(option));
+        optionsEl.appendChild(button);
+      });
+
+      if (selected === null) {
+        feedback.className = "feedback";
+        feedbackResult.textContent = "";
+        feedbackAnswer.textContent = "";
+      } else {
+        const isCorrect = selected === q.a;
+        feedback.className = `feedback show ${isCorrect ? "correct-text" : "wrong-text"}`;
+        feedbackResult.textContent = isCorrect ? "Correct ✅" : "Wrong ❌";
+        feedbackAnswer.innerHTML = `Correct answer: <strong>${escapeHtml(q.a)}</strong>`;
+      }
+
+      mistakesBtn.textContent = `Practice mistakes (${mistakes.size})`;
+      mistakesBtn.disabled = mistakes.size === 0;
+
+      progressText.textContent = `${answeredIds.size} / ${QUESTIONS.length}`;
+      progressBar.style.width = `${(answeredIds.size / QUESTIONS.length) * 100}%`;
+    }
+
+    function escapeHtml(text) {
+      return text
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function choose(answer) {
+      if (selected !== null) return;
+
+      const qId = order[currentIndex];
+      const q = getCurrentQuestion();
+
+      selected = answer;
+      answeredIds.add(qId);
+
+      if (answer === q.a) {
+        correctCount++;
+        mistakes.delete(qId);
+      } else {
+        wrongCount++;
+        mistakes.add(qId);
+      }
+
+      saveProgress();
+      render();
+    }
+
+    function nextQuestion() {
+      selected = null;
+      currentOptions = [];
+      currentIndex = currentIndex + 1 >= order.length ? 0 : currentIndex + 1;
+      saveProgress();
+      render();
+    }
+
+    function restartAll() {
+      order = shuffle(QUESTIONS.map((_, index) => index));
+      currentIndex = 0;
+      selected = null;
+      currentOptions = [];
+      correctCount = 0;
+      wrongCount = 0;
+      answeredIds = new Set();
+      mistakes = new Set();
+      mistakesOnly = false;
+      localStorage.removeItem("linuxQuizProgress");
+      render();
+    }
+
+    function startMistakesMode() {
+      if (mistakes.size === 0) return;
+      order = shuffle([...mistakes]);
+      currentIndex = 0;
+      selected = null;
+      currentOptions = [];
+      mistakesOnly = true;
+      saveProgress();
+      render();
+    }
+
+    function saveProgress() {
+      localStorage.setItem("linuxQuizProgress", JSON.stringify({
+        order,
+        currentIndex,
+        correctCount,
+        wrongCount,
+        answeredIds: [...answeredIds],
+        mistakes: [...mistakes],
+        mistakesOnly
+      }));
+    }
+
+    function loadProgress() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("linuxQuizProgress"));
+        if (!saved) return;
+        order = saved.order || order;
+        currentIndex = saved.currentIndex || 0;
+        correctCount = saved.correctCount || 0;
+        wrongCount = saved.wrongCount || 0;
+        answeredIds = new Set(saved.answeredIds || []);
+        mistakes = new Set(saved.mistakes || []);
+        mistakesOnly = Boolean(saved.mistakesOnly);
+      } catch (e) {
+        console.warn("Could not load progress", e);
+      }
+    }
+
+    nextBtn.addEventListener("click", nextQuestion);
+    restartBtn.addEventListener("click", restartAll);
+    mistakesBtn.addEventListener("click", startMistakesMode);
+
+    loadProgress();
+    render();
+  </script>
+</body>
+</html>
